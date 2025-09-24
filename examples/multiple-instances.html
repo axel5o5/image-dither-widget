@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Instances - Pixel Dithering Tool</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .examples-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 1400px;
+        }
+        .example-container {
+            border: 2px solid #ccc;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 600px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            margin-top: 0;
+            color: #333;
+            text-align: center;
+        }
+        h2 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 16px;
+        }
+        pixel-dithering-tool {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Multiple Instances - Different Configurations</h1>
+    
+    <div class="examples-grid">
+        <div class="example-container">
+            <h2>Default Mac Theme</h2>
+            <pixel-dithering-tool></pixel-dithering-tool>
+        </div>
+
+        <div class="example-container">
+            <h2>Windows 95 Theme</h2>
+            <pixel-dithering-tool theme="win95"></pixel-dithering-tool>
+        </div>
+
+        <div class="example-container">
+            <h2>Custom Slider Colors</h2>
+            <pixel-dithering-tool 
+                theme="mac" 
+                slider-button-color="#ff6b6b"
+                slider-fill-color="#4ecdc4"
+                slider-empty-color="#f7f7f7">
+            </pixel-dithering-tool>
+        </div>
+
+        <div class="example-container">
+            <h2>Another Custom Theme</h2>
+            <pixel-dithering-tool 
+                theme="mac" 
+                slider-button-color="#8a2be2"
+                slider-fill-color="#ffd700"
+                slider-empty-color="#e0ffff">
+            </pixel-dithering-tool>
+        </div>
+    </div>
+
+    <script type="module" src="../dist-webcomponent/pixel-dithering-tool.js"></script>
+</body>
+</html>

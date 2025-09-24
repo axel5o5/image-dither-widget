@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Dithering Tool - Web Component Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .demo-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .demo-section h2 {
+            margin-top: 0;
+            color: #555;
+        }
+        
+        .controls {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 8px 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #f5f5f5;
+        }
+        
+        button.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        
+        input[type="color"] {
+            width: 40px;
+            height: 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .color-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .color-controls label {
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pixel Dithering Tool - Web Component Demo</h1>
+        
+        <!-- Default Theme -->
+        <div class="demo-section">
+            <h2>Default Mac Theme</h2>
+            <pixel-dithering-tool id="default-tool"></pixel-dithering-tool>
+        </div>
+        
+        <!-- Windows 95 Theme -->
+        <div class="demo-section">
+            <h2>Windows 95 Theme</h2>
+            <pixel-dithering-tool id="win95-tool" theme="win95"></pixel-dithering-tool>
+        </div>
+        
+        <!-- Custom Colors -->
+        <div class="demo-section">
+            <h2>Custom Slider Colors</h2>
+            <div class="controls">
+                <button onclick="setCustomColors()">Apply Custom Colors</button>
+                <button onclick="resetColors()">Reset to Default</button>
+            </div>
+            <div class="color-controls">
+                <label>Button:</label>
+                <input type="color" id="button-color" value="#ff6b6b">
+                <label>Fill:</label>
+                <input type="color" id="fill-color" value="#4ecdc4">
+                <label>Empty:</label>
+                <input type="color" id="empty-color" value="#f7f7f7">
+            </div>
+            <pixel-dithering-tool id="custom-tool"></pixel-dithering-tool>
+        </div>
+        
+        <!-- Theme Controls -->
+        <div class="demo-section">
+            <h2>Dynamic Theme Switching</h2>
+            <div class="controls">
+                <button onclick="setTheme('mac')" class="active" id="mac-btn">Mac Theme</button>
+                <button onclick="setTheme('win95')" id="win95-btn">Windows 95 Theme</button>
+            </div>
+            <pixel-dithering-tool id="dynamic-tool"></pixel-dithering-tool>
+        </div>
+    </div>
+
+    <!-- Load the web component -->
+    <script type="module" src="../dist-webcomponent/pixel-dithering-tool.js"></script>
+    
+    <script>
+        // JavaScript API examples
+        function setCustomColors() {
+            const tool = document.getElementById('custom-tool');
+            const buttonColor = document.getElementById('button-color').value;
+            const fillColor = document.getElementById('fill-color').value;
+            const emptyColor = document.getElementById('empty-color').value;
+            
+            tool.setSliderColors(buttonColor, fillColor, emptyColor);
+        }
+        
+        function resetColors() {
+            const tool = document.getElementById('custom-tool');
+            tool.setSliderColors('#ffffff', '#000000', '#ffffff');
+            document.getElementById('button-color').value = '#ff6b6b';
+            document.getElementById('fill-color').value = '#4ecdc4';
+            document.getElementById('empty-color').value = '#f7f7f7';
+        }
+        
+        function setTheme(theme) {
+            const tool = document.getElementById('dynamic-tool');
+            tool.setTheme(theme);
+            
+            // Update button states
+            document.getElementById('mac-btn').classList.toggle('active', theme === 'mac');
+            document.getElementById('win95-btn').classList.toggle('active', theme === 'win95');
+        }
+        
+        // Example of accessing component state
+        function logComponentInfo() {
+            const tool = document.getElementById('default-tool');
+            console.log('Current theme:', tool.getTheme());
+            console.log('Current slider colors:', tool.getSliderColors());
+        }
+        
+        // Log component info when page loads
+        window.addEventListener('load', () => {
+            setTimeout(logComponentInfo, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* Simple theming system for Pixel Dithering Tool */
+
+/* Default Mac theme */
+.pd-theme-mac {
+  --pd-bg: #ffffff;
+  --pd-border: #000000;
+  --pd-font: "Chicago", monospace;
+  --pd-button-bg: #ffffff;
+  --pd-button-border: #000000;
+  --pd-button-shadow: 2px 2px 0 -1px #000000;
+}
+
+.pd-theme-mac .wrapper {
+  background: var(--pd-bg);
+}
+
+.pd-theme-mac .window,
+.pd-theme-mac .slider-well,
+.pd-theme-mac .imagewell,
+.pd-theme-mac .btn,
+.pd-theme-mac .progressbar,
+.pd-theme-mac .progressbar .progresslevel {
+  background-color: var(--pd-bg);
+  color: var(--pd-border);
+}
+
+.pd-theme-mac .btn {
+  border-color: var(--pd-button-border);
+  box-shadow: var(--pd-button-shadow);
+  font-family: var(--pd-font);
+}
+
+/* Windows 95 theme */
+.pd-theme-win95 {
+  --pd-bg: #c0c0c0;
+  --pd-border: #000000;
+  --pd-font: "MS Sans Serif", "Tahoma", sans-serif;
+  --pd-button-bg: #c0c0c0;
+  --pd-button-border: #808080;
+  --pd-button-shadow: inset -1px -1px #000000, inset 1px 1px #ffffff;
+}
+
+.pd-theme-win95 .wrapper {
+  background: #008080;
+}
+
+.pd-theme-win95 .window,
+.pd-theme-win95 .pd-win95-window {
+  border: 2px solid #808080;
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #000000, inset 1px 1px #ffffff;
+  font-family: var(--pd-font);
+}
+
+.pd-theme-win95 .title-bar-buttons {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.pd-theme-win95 .title-bar-buttons button {
+  width: 16px;
+  height: 14px;
+  background: #c0c0c0;
+  border: 1px solid #000000;
+  box-shadow: inset -1px -1px #000000, inset 1px 1px #ffffff;
+  padding: 0;
+}
+
+.pd-theme-win95 .title-bar-buttons button:active {
+  box-shadow: inset 1px 1px #000000, inset -1px -1px #ffffff;
+}
+
+.pd-theme-win95 .window .title-bar,
+.pd-theme-win95 .pd-win95-window .title-bar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  height: 24px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.pd-theme-win95 .window .title-bar .title,
+.pd-theme-win95 .pd-win95-window .title-bar .title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.pd-theme-win95 .window-pane {
+  background: #c0c0c0;
+  border: 2px solid #ffffff;
+  box-shadow: inset -1px -1px #808080, inset 1px 1px #ffffff;
+}
+
+.pd-theme-win95 .slider-well,
+.pd-theme-win95 .imagewell,
+.pd-theme-win95 .progressbar {
+  border: 2px solid #808080;
+  box-shadow: inset -1px -1px #000000, inset 1px 1px #ffffff;
+  background: #c0c0c0;
+}
+
+.pd-theme-win95 .btn {
+  background: #c0c0c0;
+  border: 2px solid #808080;
+  box-shadow: inset -1px -1px #000000, inset 1px 1px #ffffff;
+  font-family: var(--pd-font);
+}
+
+.pd-theme-win95 .btn:active {
+  box-shadow: inset 1px 1px #000000, inset -1px -1px #ffffff;
+}
+
+/* Hide Win95 title bar buttons by default */
+.window .title-bar-buttons {
+  display: none;
+}
+.pd-theme-win95 .window .title-bar-buttons {
+  display: flex;
+}
